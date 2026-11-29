@@ -1,7 +1,8 @@
 # syntax=docker/dockerfile:1
+# Imágenes base fijadas por digest (resuelto el 2026-11-28). Actualizar el digest al cambiar de versión.
 
 # ---------- Etapa 1: build ----------
-FROM maven:3.9-eclipse-temurin-21-alpine AS build
+FROM maven:3.9-eclipse-temurin-21-alpine@sha256:308cba8b638ed7e4658cea3f8399066219466211c805f6d5728c3c9c7614661b AS build
 WORKDIR /workspace
 
 # Dependencias primero: esta capa solo se invalida si cambia pom.xml
@@ -16,7 +17,7 @@ RUN --mount=type=cache,target=/root/.m2 \
 
 
 # ---------- Etapa 2: runtime (solo JRE, sin Maven ni código fuente) ----------
-FROM eclipse-temurin:21-jre-alpine
+FROM eclipse-temurin:21-jre-alpine@sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70
 
 # Usuario sin privilegios para no correr la app como root
 RUN addgroup -S app && adduser -S -G app app
